@@ -4,6 +4,7 @@ import type { CampaignData } from '../types';
 import { generateCampaignContent, generateImage } from '../services/geminiService';
 import Spinner from './common/Spinner';
 import { SparklesIcon } from './common/Icon';
+import { marked } from 'marked';
 
 const CampaignGenerator: React.FC = () => {
   const [prompt, setPrompt] = useState('');
@@ -90,7 +91,7 @@ const CampaignGenerator: React.FC = () => {
           </div>
           <div>
             <h3 className="text-sm font-semibold text-gray-400 uppercase tracking-wider mb-2">Email Body</h3>
-            <div className="prose prose-invert prose-lg max-w-none bg-gray-700 p-6 rounded-lg" dangerouslySetInnerHTML={{ __html: campaign.body.replace(/\n/g, '<br />') }} />
+            <div className="prose prose-invert prose-lg max-w-none bg-gray-700 p-6 rounded-lg" dangerouslySetInnerHTML={{ __html: marked.parse(campaign.body) as string }} />
           </div>
         </div>
       )}
