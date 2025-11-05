@@ -1,0 +1,5 @@
+{
+  "name": "Gemini Catalyst",
+  "description": "An all-in-one creative application powered by the Gemini API. It features an intelligent chatbot, a powerful image generator, and an automated tool for creating complete email marketing campaigns from a simple prompt.",
+  "requestFramePermissions": []
+}
